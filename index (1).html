@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>د. كريم الجارحي - صيدلية ورعاية صحية</title>
+  <style>
+    :root {
+      --primary: #0f6b4a;
+      --primary-dark: #0a4c34;
+      --primary-light: #e6f2ed;
+      --gold: #c9a227;
+      --gold-dark: #a68318;
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --text: #1c2b24;
+      --muted: #5c6e65;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --border: #d5e0da;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 107, 74, 0.08);
+      margin-bottom: 16px;
+      border-top: 4px solid var(--gold);
+    }
+
+    /* الترويسة */
+    .header {
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+      position: relative;
+    }
+
+    /* شارة حقوق شركة PharmPulse */
+    .brand-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f7f4;
+      border: 1px solid #cce3d8;
+      border-radius: 999px;
+      padding: 4px 10px 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+      box-shadow: 0 2px 6px rgba(15, 107, 74, 0.08);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-badge .pulse-text {
+      color: var(--gold-dark);
+    }
+
+    .avatar-holder {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 12px;
+    }
+
+    .avatar-wrap {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(15, 107, 74, 0.14);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      left: 6px;
+      width: 16px;
+      height: 16px;
+      background: #22c55e;
+      border: 2.5px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    h1 {
+      margin: 6px 0 2px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .sub {
+      color: var(--gold-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+      direction: ltr;
+    }
+
+    /* التبويبات الرئيسية */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--primary-light);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary-dark);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 107, 74, 0.22);
+    }
+
+    /* الحقول */
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 12px 0 5px;
+      color: var(--text);
+    }
+
+    .req { color: var(--danger); }
+    .opt { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="password"],
+    input[type="file"],
+    input[type="search"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      background: #fafcfb;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    textarea { resize: vertical; }
+
+    .img-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 190px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      object-fit: contain;
+    }
+
+    /* الأزرار */
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-call { background: var(--primary-dark); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; margin-top: 0; border-radius: 9px; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    /* روابط التذييل */
+    .footer-links {
+      text-align: center;
+      margin: 18px 0 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 6px 12px;
+    }
+
+    .link-btn.subtle {
+      color: #7b8a83;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 44, 30, 0.62);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .close-btn {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      padding-left: 38px;
+    }
+
+    /* إحصائيات الطلبات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #f3faf7 0%, #e6f2ed 100%);
+      border: 1px solid #cce3d8;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* بطاقة الطلب الاحترافية */
+    .order-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      box-shadow: 0 2px 10px rgba(15, 107, 74, 0.05);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .order-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .order-detail {
+      font-size: 13px;
+      margin: 4px 0;
+      color: var(--text);
+    }
+
+    .order-thumb {
+      max-width: 100%;
+      max-height: 160px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1.5px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+
+    /* بطاقة QR */
+    .qr-card {
+      background: linear-gradient(180deg, #0f6b4a 0%, #0a4c34 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      border: 3px solid var(--gold);
+      margin: 12px 0;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      display: inline-block;
+      margin: 12px auto;
+      border: 3px solid var(--gold);
+    }
+
+    .qr-box img {
+      display: block;
+      width: 190px;
+      height: 190px;
+    }
+
+    /* بطاقات عامة */
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fafcfb;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-off { background: var(--danger-light); color: var(--danger); }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    .thumb {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    /* رسائل التنبيه */
+    .msg {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .msg-err { background: var(--danger-light); color: var(--danger); border: 1px solid #fca5a5; }
+
+    /* شبكة عرض طاقم العمل */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .staff-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .staff-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .staff-card img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .staff-avatar-placeholder {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      margin: 0 auto 6px;
+      border: 2px solid var(--gold);
+    }
+
+    .staff-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .staff-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* تبويبات لوحة الإدارة */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .admin-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 8px;
+      background: #f8faf9;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      margin-top: 10px;
+    }
+
+    /* عارض تكبير الصور */
+    #imgViewerModal .modal-box {
+      max-width: 92vw;
+      padding: 12px;
+      text-align: center;
+      background: #111;
+      border-top: none;
+    }
+    #imgViewerModal img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 8px;
+    }
+
+    /* تنسيق الطباعة لبطاقة الـ QR فقط */
+    @media print {
+      body * { visibility: hidden; }
+      #qrPrintArea, #qrPrintArea * { visibility: visible; }
+      #qrPrintArea {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 340px;
+        height: fit-content;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- بطاقة الترويسة -->
+    <div class="card header">
+      <!-- شارة حقوق الشركة في الزاوية العلوية -->
+      <div class="brand-badge" title="Powered by PharmPulse">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- إطار صليب الصيدلية الزمردي -->
+          <path d="M24 8C24 5.79086 25.7909 4 28 4H36C38.2091 4 40 5.79086 40 8V24H56C58.2091 24 60 25.7909 60 28V36C60 38.2091 58.2091 40 56 40H40V56C40 58.2091 38.2091 60 36 60H28C25.7909 60 24 58.2091 24 56V40H8C5.79086 40 4 38.2091 4 36V28C4 25.7909 5.79086 24 8 24H24V8Z" stroke="#0f6b4a" stroke-width="5" stroke-linejoin="round" fill="#e6f2ed"/>
+          <!-- خط النبض الذهبي -->
+          <path d="M12 32H22L26 22L32 42L38 19L42 32H52" stroke="#c9a227" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Pharm<span class="pulse-text">Pulse</span></span>
+      </div>
+
+      <div class="avatar-holder">
+        <div class="avatar-wrap">
+          <img id="headerAvatar" src="profile.jpg" alt="د. كريم الجارحي"
+               onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
+          <span id="avatarFallback" style="display:none;">د. كريم</span>
+        </div>
+        <span class="status-dot" title="متاح الآن"></span>
+      </div>
+      <h1>د. كريم الجارحي</h1>
+      <p class="sub">Dr. Kareem Elgarhy — Pharmacy &amp; Healthcare</p>
+    </div>
+
+    <!-- التبويبات الرئيسية -->
+    <div class="tabs">
+      <button type="button" id="tabOrderBtn" class="tab-btn active" onclick="window.switchMainTab('order')">طلب دواء / روشتة</button>
+      <button type="button" id="tabComplaintBtn" class="tab-btn" onclick="window.switchMainTab('complaint')">الشكاوى</button>
+    </div>
+
+    <!-- 1. قسم طلب دواء / روشتة (مفتوح دائماً) -->
+    <div id="orderSection" class="card">
+      <h2 style="margin:0 0 8px; font-size:17px; color:var(--primary-dark);">إرسال طلب / روشتة</h2>
+
+      <label for="cName">الاسم بالكامل <span class="req">*</span></label>
+      <input type="text" id="cName" placeholder="اكتب اسمك بالكامل" />
+
+      <label for="cPhone">رقم الموبايل <span class="req">*</span></label>
+      <input type="tel" id="cPhone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;" />
+
+      <label for="cAddress">العنوان بالتفصيل <span class="req">*</span></label>
+      <textarea id="cAddress" rows="2" placeholder="الشارع، رقم العمارة، الدور، الشقة"></textarea>
+
+      <label for="cProduct">اسم المنتج / الدواء المطلوب <span class="opt">(اختياري)</span></label>
+      <input type="text" id="cProduct" placeholder="مثال: بانادول إكسترا" />
+
+      <label for="cImage">صورة المنتج أو الروشتة <span class="opt">(اختياري)</span></label>
+      <input type="file" id="cImage" accept="image/*" onchange="window.previewSelectedImage(this, 'cImagePreview')" />
+      <img id="cImagePreview" class="img-preview" alt="معاينة الصورة" />
+
+      <button type="button" class="btn btn-primary" onclick="window.submitOrder()">إرسال الطلب</button>
+      <div id="orderMsg" class="msg"></div>
+    </div>
+
+    <!-- 2. قسم الشكاوى (مفتوح دائماً) -->
+    <div id="complaintSection" class="card" style="display:none;">
+      <h2 style="margin:0 0 6px; font-size:17px; color:var(--danger);">تقديم شكوى أو ملاحظة</h2>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+        رأيك يهمنا لتحسين الخدمة. اختر الشخص الذي تعاملت معه واكتب تفاصيل الشكوى.
+      </p>
+
+      <label for="compRoleFilter">نوع الشخص الذي قمت بالتعامل معه <span class="req">*</span></label>
+      <select id="compRoleFilter" onchange="window.renderPublicStaffGrid()">
+        <option value="all">الكل (صيدلي أو مساعد)</option>
+        <option value="صيدلي">الصيدلي الذي قمت بالتعامل معه</option>
+        <option value="مساعد">المساعد الذي قمت بالتعامل معه</option>
+      </select>
+
+      <label>اختر الاسم والصورة</label>
+      <div id="publicStaffGrid" class="staff-grid"></div>
+      <input type="hidden" id="selectedStaffId" value="" />
+
+      <label for="compPhone">رقم الموبايل للتواصل ومتابعة الشكوى <span class="req">*</span></label>
+      <input type="tel" id="compPhone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;" />
+
+      <label for="compText">تفاصيل الشكوى <span class="req">*</span></label>
+      <textarea id="compText" rows="3" placeholder="اكتب ما حدث بالتفصيل..."></textarea>
+
+      <button type="button" class="btn btn-danger" onclick="window.submitComplaint()">إرسال الشكوى</button>
+      <div id="compMsg" class="msg"></div>
+    </div>
+
+    <!-- روابط الدخول -->
+    <div class="footer-links">
+      <button type="button" class="link-btn" onclick="window.openPharmacistLogin()">دخول الصيدلي / الإدارة</button>
+      <button type="button" class="link-btn subtle" onclick="window.openOwnerLogin()">إدارة النظام</button>
+    </div>
+  </div>
+
+  <!-- نافذة دخول الصيدلي / الإدارة -->
+  <div id="pharmLoginModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('pharmLoginModal')">&times;</button>
+      <h3 class="modal-title">دخول الصيدلي / الإدارة</h3>
+
+      <label for="pharmPassInput">كلمة المرور</label>
+      <input type="password" id="pharmPassInput" placeholder="أدخل كلمة المرور" />
+
+      <button type="button" class="btn btn-primary" onclick="window.loginPharmacist()">تسجيل الدخول</button>
+      <button type="button" class="link-btn" style="width:100%; margin-top:8px;" onclick="window.openResetPassModal()">
+        تغيير / نسيت كلمة السر؟
+      </button>
+      <div id="pharmLoginMsg" class="msg msg-err"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير / استرجاع كلمة السر -->
+  <div id="resetPassModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('resetPassModal')">&times;</button>
+      <h3 class="modal-title">تغيير / استرجاع كلمة السر</h3>
+
+      <label for="resetMode">اختر الطريقة:</label>
+      <select id="resetMode" onchange="window.toggleResetMode()">
+        <option value="old">باستخدام كلمة المرور القديمة</option>
+        <option value="phone">باستخدام رقم الموبايل المعتمد</option>
+      </select>
+
+      <div id="resetByOld">
+        <label for="oldPassInput">كلمة المرور القديمة</label>
+        <input type="password" id="oldPassInput" placeholder="أدخل كلمة المرور الحالية" />
+        <label for="newPassOldInput">كلمة المرور الجديدة</label>
+        <input type="password" id="newPassOldInput" placeholder="أدخل كلمة المرور الجديدة" />
+        <button type="button" class="btn btn-primary" onclick="window.changePassByOld()">حفظ كلمة المرور الجديدة</button>
+      </div>
+
+      <div id="resetByPhone" style="display:none;">
+        <label for="verifyPhoneInput">رقم الموبايل المعتمد</label>
+        <input type="tel" id="verifyPhoneInput" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;" />
+        <button type="button" class="btn btn-gold" onclick="window.verifyApprovedPhone()">تحقق من الرقم / طلب اعتماده</button>
+        <div id="newPassPhoneWrap" style="display:none; margin-top:10px;">
+          <label for="newPassPhoneInput">كلمة المرور الجديدة</label>
+          <input type="password" id="newPassPhoneInput" placeholder="أدخل كلمة المرور الجديدة" />
+          <button type="button" class="btn btn-primary" onclick="window.changePassByPhone()">تحديث كلمة المرور</button>
+        </div>
+      </div>
+
+      <div id="resetMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- شاشة قفل الاشتراك -->
+  <div id="subLockModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('subLockModal')">&times;</button>
+      <h3 class="modal-title" style="color:var(--danger);">دخول لوحة التحكم متوقف</h3>
+      <p id="subLockText" style="font-size:14px; line-height:1.6; margin:0 0 8px;"></p>
+      <p style="font-size:12px; color:var(--primary-dark); font-weight:700; margin:0;">
+        ✓ طلبات العملاء والشكاوى لا تزال تُسجَّل وتُحفَظ بشكل طبيعي.
+      </p>
+
+      <hr class="divider" />
+      <h4 style="margin:0 0 6px; color:var(--primary-dark);">رفع إيصال تجديد الاشتراك</h4>
+
+      <label for="recPhone">رقم الموبايل / المحفظة المحوّل منها <span class="req">*</span></label>
+      <input type="tel" id="recPhone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;" />
+
+      <label for="recImage">صورة إيصال الدفع <span class="req">*</span></label>
+      <input type="file" id="recImage" accept="image/*" onchange="window.previewSelectedImage(this, 'recImagePreview')" />
+      <img id="recImagePreview" class="img-preview" alt="معاينة الإيصال" />
+
+      <button type="button" class="btn btn-gold" onclick="window.submitReceipt()">إرسال إيصال التجديد</button>
+      <div id="recMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- لوحة تحكم الصيدلي / الإدارة -->
+  <div id="pharmDashModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('pharmDashModal')">&times;</button>
+      <h3 class="modal-title">لوحة تحكم الصيدلي / الإدارة</h3>
+
+      <div class="admin-tabs">
+        <button type="button" id="aTabOrders" class="admin-tab active" onclick="window.switchAdminTab('orders')">الطلبات (<span id="orderCount">0</span>)</button>
+        <button type="button" id="aTabComplaints" class="admin-tab" onclick="window.switchAdminTab('complaints')">الشكاوى (<span id="compCount">0</span>)</button>
+        <button type="button" id="aTabStaff" class="admin-tab" onclick="window.switchAdminTab('staff')">طاقم العمل (الشكاوى)</button>
+        <button type="button" id="aTabQR" class="admin-tab" onclick="window.switchAdminTab('qr')">بطاقة الـ QR</button>
+        <button type="button" id="aTabAvatar" class="admin-tab" onclick="window.switchAdminTab('avatar')">صورتي الشخصية</button>
+      </div>
+
+      <!-- أ) تبويب الطلبات بالتصميم الاحترافي -->
+      <div id="adminOrdersPane">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="statTotalOrders">0</div>
+            <div class="stat-label">إجمالي الطلبات</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statTodayOrders">0</div>
+            <div class="stat-label">طلبات اليوم</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statImageOrders">0</div>
+            <div class="stat-label">بطلب صورة/روشتة</div>
+          </div>
+        </div>
+
+        <input type="search" id="orderSearchInput" placeholder="ابحث بالاسم، الموبايل، العنوان، أو المنتج..." oninput="window.renderOrders()" />
+
+        <div class="btn-row" style="justify-content:space-between; margin-top:10px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.exportOrdersCSV()">تصدير Excel (CSV)</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="window.clearAllOrders()">مسح الكل</button>
+        </div>
+
+        <div id="ordersList" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- ب) تبويب الشكاوى -->
+      <div id="adminComplaintsPane" style="display:none;">
+        <button type="button" class="btn btn-danger btn-sm" onclick="window.clearAllComplaints()">مسح جميع الشكاوى</button>
+        <div id="complaintsList" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- ج) تبويب طاقم العمل للشكاوى -->
+      <div id="adminStaffPane" style="display:none;">
+        <div class="item-card" style="background:var(--primary-light); border-color:#b7d9cb;">
+          <h4 style="margin:0 0 6px; font-size:14px; color:var(--primary-dark);">إضافة دكتور / صيدلي أو مساعد</h4>
+          <label for="newStaffName">الاسم</label>
+          <input type="text" id="newStaffName" placeholder="مثال: د. أحمد محمد" />
+          <label for="newStaffRole">الدور</label>
+          <select id="newStaffRole">
+            <option value="صيدلي">صيدلي</option>
+            <option value="مساعد">مساعد</option>
+          </select>
+          <label for="newStaffImage">الصورة الشخصية (اختياري)</label>
+          <input type="file" id="newStaffImage" accept="image/*" />
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;" onclick="window.addStaffMember()">إضافة إلى قائمة الشكاوى</button>
+        </div>
+        <div id="adminStaffList" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- د) تبويب بطاقة الـ QR -->
+      <div id="adminQRPane" style="display:none;">
+        <label for="qrUrlInput">رابط الموقع المستخدم في رمز الـ QR:</label>
+        <input type="url" id="qrUrlInput" dir="ltr" style="text-align:left;" oninput="window.updateQRPreview()" />
+
+        <div id="qrPrintArea" class="qr-card">
+          <div style="font-size:18px; font-weight:800;">د. كريم الجارحي</div>
+          <div style="font-size:12px; color:#f3dca0; direction:ltr; margin-top:2px;">Dr. Kareem Elgarhy — Pharmacy &amp; Healthcare</div>
+          <div class="qr-box">
+            <img id="qrImage" src="" alt="QR Code" />
+          </div>
+          <div style="font-size:13px; font-weight:700;">امسح الكود لإرسال طلبك أو الروشتة مباشرة</div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.copyQRLink()">نسخ الرابط</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">طباعة البطاقة</button>
+        </div>
+        <div id="qrMsg" class="msg"></div>
+      </div>
+
+      <!-- هـ) تبويب الصورة الشخصية -->
+      <div id="adminAvatarPane" style="display:none;">
+        <label for="avatarUpload">تحديث صورتك الشخصية (تُحفظ على هذا الجهاز)</label>
+        <input type="file" id="avatarUpload" accept="image/*" onchange="window.uploadAvatar(this)" />
+        <div id="avatarMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة دخول المالك السرية -->
+  <div id="ownerLoginModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('ownerLoginModal')">&times;</button>
+      <h3 class="modal-title">إدارة النظام (خاص بالمالك)</h3>
+
+      <label for="ownerPassInput">كلمة مرور المالك</label>
+      <input type="password" id="ownerPassInput" placeholder="أدخل كلمة مرور المالك" />
+
+      <button type="button" class="btn btn-primary" onclick="window.loginOwner()">دخول لوحة المالك</button>
+      <div id="ownerLoginMsg" class="msg msg-err"></div>
+    </div>
+  </div>
+
+  <!-- لوحة المالك السرية -->
+  <div id="ownerDashModal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="window.closeModal('ownerDashModal')">&times;</button>
+      <h3 class="modal-title">لوحة المالك — إدارة الاشتراك</h3>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <strong>حالة اشتراك الصيدلي:</strong>
+        <span id="subStatusBadge" class="badge badge-ok">مفعّل</span>
+      </div>
+      <button type="button" id="toggleSubBtn" class="btn btn-gold" onclick="window.toggleSubscription()"></button>
+
+      <label for="subLockMsgInput">رسالة التوقف التي تظهر للصيدلي عند الإيقاف</label>
+      <textarea id="subLockMsgInput" rows="2"></textarea>
+      <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="window.saveLockMsg()">حفظ الرسالة</button>
+      <div id="ownerMsg" class="msg"></div>
+
+      <hr class="divider" />
+      <h4 style="margin:0 0 6px; color:var(--primary-dark);">اعتماد رقم موبايل الصيدلي</h4>
+      <p style="font-size:13px; margin:4px 0;">
+        الرقم المعتمد حالياً: <strong id="approvedPhoneShow" dir="ltr">غير محدد</strong>
+      </p>
+      <input type="tel" id="ownerSetPhone" placeholder="اكتب رقم الصيدلي لاعتماده يدوياً" dir="ltr" style="text-align:right;" />
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.ownerApprovePhoneManual()">اعتماد / تحديث الرقم</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="window.ownerClearPhone()">إلغاء الاعتماد</button>
+      </div>
+      <div id="phoneReqBox" style="margin-top:8px;"></div>
+
+      <hr class="divider" />
+      <h4 style="margin:0 0 6px; color:var(--primary-dark);">إيصالات التجديد المرفوعة</h4>
+      <div id="receiptsList"></div>
+    </div>
+  </div>
+
+  <!-- عارض تكبير صورة الروشتة -->
+  <div id="imgViewerModal" class="modal" onclick="window.closeModal('imgViewerModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button type="button" class="close-btn" onclick="window.closeModal('imgViewerModal')">&times;</button>
+      <img id="viewerImg" src="" alt="تكبير الصورة" />
+    </div>
+  </div>
+
+  <script>
+    var KEY_ORDERS      = 'dk_orders_v1';
+    var KEY_COMPLAINTS  = 'dk_complaints_v1';
+    var KEY_STAFF       = 'dk_staff_v1';
+    var KEY_RECEIPTS    = 'dk_receipts_v1';
+    var KEY_AVATAR      = 'dk_avatar_v1';
+    var KEY_SUB_ACTIVE  = 'dk_sub_active_v1';
+    var KEY_SUB_MSG     = 'dk_sub_msg_v1';
+    var KEY_PHARM_PASS  = 'dk_pharm_pass_v1';
+    var KEY_APPROVED_PH = 'dk_approved_phone_v1';
+    var KEY_PHONE_REQ   = 'dk_phone_req_v1';
+
+    var DEFAULT_PHARM_PASS = 'GG@2026#Admin';
+    var OWNER_PASS         = 'KIMO@Master#2026';
+    var DEFAULT_LOCK_MSG   = 'تم إيقاف دخول لوحة التحكم مؤقتاً لحين تجديد الاشتراك الشهري. طلبات العملاء والشكاوى لا تزال تُسجَّل بشكل طبيعي.';
+
+    function safeGet(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw === null || raw === '') return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.openModal = function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'flex';
+    };
+
+    window.closeModal = function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    };
+
+    window.openImageViewer = function (src) {
+      document.getElementById('viewerImg').src = src;
+      window.openModal('imgViewerModal');
+    };
+
+    function showMsg(id, htmlText, isOk) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'msg ' + (isOk ? 'msg-ok' : 'msg-err');
+      el.innerHTML = htmlText;
+      el.style.display = 'block';
+    }
+
+    function hideMsg(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+
+    window.previewSelectedImage = function (input, previewId) {
+      var img = document.getElementById(previewId);
+      if (!img) return;
+      var file = input.files && input.files[0];
+      if (!file) {
+        img.style.display = 'none';
+        img.src = '';
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        img.src = e.target.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function loadSavedAvatar() {
+      var saved = safeGet(KEY_AVATAR, null);
+      if (saved) {
+        var img = document.getElementById('headerAvatar');
+        var fb = document.getElementById('avatarFallback');
+        img.src = saved;
+        img.style.display = 'block';
+        fb.style.display = 'none';
+      }
+    }
+    loadSavedAvatar();
+
+    window.uploadAvatar = function (input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        safeSet(KEY_AVATAR, e.target.result);
+        loadSavedAvatar();
+        showMsg('avatarMsg', 'تم تحديث الصورة الشخصية وحفظها بنجاح.', true);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.switchMainTab = function (tab) {
+      var isOrder = (tab === 'order');
+      document.getElementById('orderSection').style.display = isOrder ? 'block' : 'none';
+      document.getElementById('complaintSection').style.display = isOrder ? 'none' : 'block';
+      document.getElementById('tabOrderBtn').className = 'tab-btn' + (isOrder ? ' active' : '');
+      document.getElementById('tabComplaintBtn').className = 'tab-btn' + (!isOrder ? ' active' : '');
+      if (!isOrder) window.renderPublicStaffGrid();
+    };
+
+    /* إرسال طلب دواء / روشتة */
+    window.submitOrder = function () {
+      var name = document.getElementById('cName').value.trim();
+      var phone = document.getElementById('cPhone').value.trim();
+      var address = document.getElementById('cAddress').value.trim();
+      var product = document.getElementById('cProduct').value.trim();
+      var fileInput = document.getElementById('cImage');
+
+      if (!name || !phone || !address) {
+        showMsg('orderMsg', 'من فضلك املأ الاسم ورقم الموبايل والعنوان بالتفصيل.', false);
+        return;
+      }
+
+      var save = function (imgData) {
+        var now = new Date();
+        var orders = safeGet(KEY_ORDERS, []);
+        orders.unshift({
+          id: Date.now(),
+          name: name,
+          phone: phone,
+          address: address,
+          product: product || 'غير محدد',
+          image: imgData || '',
+          date: now.toLocaleString('ar-EG'),
+          dayKey: now.toISOString().slice(0, 10)
+        });
+        safeSet(KEY_ORDERS, orders);
+
+        document.getElementById('cName').value = '';
+        document.getElementById('cPhone').value = '';
+        document.getElementById('cAddress').value = '';
+        document.getElementById('cProduct').value = '';
+        fileInput.value = '';
+        var prev = document.getElementById('cImagePreview');
+        prev.style.display = 'none';
+        prev.src = '';
+
+        showMsg('orderMsg', 'تم إرسال طلبك بنجاح! سنتواصل معك في أقرب وقت.', true);
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function (e) { save(e.target.result); };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        save('');
+      }
+    };
+
+    /* عرض الطلبات بالتصميم الاحترافي مع الإحصائيات والبحث */
+    function formatWhatsappPhone(phone) {
+      var clean = String(phone || '').replace(/\D/g, '');
+      if (clean.indexOf('0') === 0) clean = '2' + clean;
+      return clean;
+    }
+
+    window.renderOrders = function () {
+      var orders = safeGet(KEY_ORDERS, []);
+      var todayKey = new Date().toISOString().slice(0, 10);
+      var todayCount = 0;
+      var imgCount = 0;
+
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].dayKey === todayKey) todayCount++;
+        if (orders[i].image) imgCount++;
+      }
+
+      document.getElementById('orderCount').textContent = orders.length;
+      document.getElementById('statTotalOrders').textContent = orders.length;
+      document.getElementById('statTodayOrders').textContent = todayCount;
+      document.getElementById('statImageOrders').textContent = imgCount;
+
+      var query = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
+      var filtered = orders.filter(function (o) {
+        if (!query) return true;
+        return String(o.name).toLowerCase().indexOf(query) !== -1 ||
+               String(o.phone).toLowerCase().indexOf(query) !== -1 ||
+               String(o.address).toLowerCase().indexOf(query) !== -1 ||
+               String(o.product).toLowerCase().indexOf(query) !== -1;
+      });
+
+      var box = document.getElementById('ordersList');
+      if (filtered.length === 0) {
+        box.innerHTML = '<div class="empty-state">' +
+          (orders.length === 0 ? 'لا توجد طلبات مسجلة حالياً (0 طلبات).' : 'لا توجد نتائج مطابقة للبحث.') +
+          '</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(function (o) {
+        var waNum = formatWhatsappPhone(o.phone);
+        var waText = encodeURIComponent('مرحباً ' + o.name + '، بخصوص طلبك من صيدلية د. كريم الجارحي (' + o.product + ')');
+        return '<div class="order-card">' +
+          '<div class="order-header">' +
+            '<div>' +
+              '<div class="order-name">' + escapeHTML(o.name) + '</div>' +
+              '<div class="order-date">' + escapeHTML(o.date) + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger btn-sm" onclick="window.deleteOrder(' + o.id + ')">حذف</button>' +
+          '</div>' +
+          '<div class="order-detail"><strong>الموبايل:</strong> <span dir="ltr">' + escapeHTML(o.phone) + '</span></div>' +
+          '<div class="order-detail"><strong>العنوان:</strong> ' + escapeHTML(o.address) + '</div>' +
+          '<div class="order-detail"><strong>المنتج / الطلب:</strong> ' + escapeHTML(o.product) + '</div>' +
+          (o.image ? '<img class="order-thumb" src="' + o.image + '" alt="صورة الطلب" onclick="window.openImageViewer(this.src)" />' : '') +
+          '<div class="btn-row" style="margin-top:10px;">' +
+            '<a class="btn btn-call btn-sm" href="tel:' + escapeHTML(o.phone) + '">اتصال</a>' +
+            '<a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + waNum + '?text=' + waText + '">واتساب</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.deleteOrder = function (id) {
+      var list = safeGet(KEY_ORDERS, []).filter(function (o) { return o.id !== id; });
+      safeSet(KEY_ORDERS, list);
+      window.renderOrders();
+    };
+
+    window.clearAllOrders = function () {
+      safeSet(KEY_ORDERS, []);
+      window.renderOrders();
+    };
+
+    window.exportOrdersCSV = function () {
+      var orders = safeGet(KEY_ORDERS, []);
+      if (orders.length === 0) return;
+      var csv = '\uFEFFالاسم,الموبايل,العنوان,المنتج,التاريخ\n';
+      orders.forEach(function (o) {
+        csv += '"' + String(o.name).replace(/"/g, '""') + '","' +
+                     String(o.phone).replace(/"/g, '""') + '","' +
+                     String(o.address).replace(/"/g, '""') + '","' +
+                     String(o.product).replace(/"/g, '""') + '","' +
+                     String(o.date).replace(/"/g, '""') + '"\n';
+      });
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'orders_kareem_pharmacy.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    /* بطاقة الـ QR */
+    window.initQR = function () {
+      var input = document.getElementById('qrUrlInput');
+      if (!input.value) {
+        input.value = window.location.href || 'https://example.com';
+      }
+      window.updateQRPreview();
+    };
+
+    window.updateQRPreview = function () {
+      var url = document.getElementById('qrUrlInput').value.trim() || window.location.href;
+      document.getElementById('qrImage').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(url);
+    };
+
+    window.copyQRLink = function () {
+      var input = document.getElementById('qrUrlInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showMsg('qrMsg', 'تم نسخ الرابط بنجاح!', true);
+      } catch (e) {
+        showMsg('qrMsg', 'تعذر النسخ التلقائي، انسخ الرابط يدوياً من الحقل بالأعلى.', false);
+      }
+    };
+
+    /* إدارة طاقم العمل للشكاوى */
+    function getStaff() {
+      return safeGet(KEY_STAFF, []);
+    }
+
+    window.addStaffMember = function () {
+      var name = document.getElementById('newStaffName').value.trim();
+      var role = document.getElementById('newStaffRole').value;
+      var fileInput = document.getElementById('newStaffImage');
+      if (!name) return;
+
+      var save = function (imgData) {
+        var list = getStaff();
+        list.push({
+          id: 'st_' + Date.now(),
+          name: name,
+          role: role,
+          image: imgData || ''
+        });
+        safeSet(KEY_STAFF, list);
+        document.getElementById('newStaffName').value = '';
+        fileInput.value = '';
+        window.renderAdminStaff();
+        window.renderPublicStaffGrid();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function (e) { save(e.target.result); };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        save('');
+      }
+    };
+
+    window.deleteStaffMember = function (id) {
+      var list = getStaff().filter(function (s) { return s.id !== id; });
+      safeSet(KEY_STAFF, list);
+      window.renderAdminStaff();
+      window.renderPublicStaffGrid();
+    };
+
+    window.renderAdminStaff = function () {
+      var list = getStaff();
+      var box = document.getElementById('adminStaffList');
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-state">لم تقم بإضافة أي صيدلي أو مساعد بعد.</div>';
+        return;
+      }
+      box.innerHTML = list.map(function (s) {
+        var avatarHtml = s.image
+          ? '<img src="' + s.image + '" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" />'
+          : '<div style="width:44px;height:44px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-weight:800;">' + escapeHTML(s.name.charAt(0)) + '</div>';
+        return '<div class="item-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' + avatarHtml +
+            '<div><strong>' + escapeHTML(s.name) + '</strong><div style="font-size:12px;color:var(--muted);">' + escapeHTML(s.role) + '</div></div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-danger btn-sm" onclick="window.deleteStaffMember(\'' + s.id + '\')">حذف</button>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.renderPublicStaffGrid = function () {
+      var filter = document.getElementById('compRoleFilter').value;
+      var list = getStaff().filter(function (s) {
+        return filter === 'all' || s.role === filter;
+      });
+      var grid = document.getElementById('publicStaffGrid');
+      var selectedId = document.getElementById('selectedStaffId').value;
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;margin-top:0;">لا توجد أسماء مضافة حالياً في هذا القسم. يمكنك إرسال الشكوى مباشرة وسيتم مراجعتها.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function (s) {
+        var imgHtml = s.image
+          ? '<img src="' + s.image + '" alt="' + escapeHTML(s.name) + '" />'
+          : '<div class="staff-avatar-placeholder">' + escapeHTML(s.name.charAt(0)) + '</div>';
+        var selClass = (selectedId === s.id) ? ' selected' : '';
+        return '<div class="staff-card' + selClass + '" onclick="window.selectStaff(\'' + s.id + '\')">' +
+          imgHtml +
+          '<div class="staff-name">' + escapeHTML(s.name) + '</div>' +
+          '<div class="staff-role">' + escapeHTML(s.role) + '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.selectStaff = function (id) {
+      document.getElementById('selectedStaffId').value = id;
+      window.renderPublicStaffGrid();
+    };
+
+    window.submitComplaint = function () {
+      var roleFilter = document.getElementById('compRoleFilter').value;
+      var selectedId = document.getElementById('selectedStaffId').value;
+      var phone = document.getElementById('compPhone').value.trim();
+      var text = document.getElementById('compText').value.trim();
+
+      if (!phone || !text) {
+        showMsg('compMsg', 'من فضلك اكتب رقم الموبايل وتفاصيل الشكوى.', false);
+        return;
+      }
+
+      var staff = getStaff().find(function (s) { return s.id === selectedId; });
+      var complaints = safeGet(KEY_COMPLAINTS, []);
+      complaints.unshift({
+        id: Date.now(),
+        staffName: staff ? staff.name : 'غير محدد',
+        staffRole: staff ? staff.role : (roleFilter === 'all' ? 'غير محدد' : roleFilter),
+        staffImage: staff ? staff.image : '',
+        phone: phone,
+        text: text,
+        date: new Date().toLocaleString('ar-EG')
+      });
+      safeSet(KEY_COMPLAINTS, complaints);
+
+      document.getElementById('selectedStaffId').value = '';
+      document.getElementById('compPhone').value = '';
+      document.getElementById('compText').value = '';
+      window.renderPublicStaffGrid();
+
+      showMsg('compMsg',
+        '<strong>نعتذر لك بشدة عن أي إزعاج حدث لك.</strong><br/>' +
+        'تم تسجيل شكواك بنجاح وتحويلها إلى <strong>سيستم المراجعة والإدارة</strong>، وسيتم التواصل معك على رقمك (<span dir="ltr">' + escapeHTML(phone) + '</span>) في أقرب وقت ممكن.',
+        true
+      );
+    };
+
+    window.renderComplaints = function () {
+      var list = safeGet(KEY_COMPLAINTS, []);
+      document.getElementById('compCount').textContent = list.length;
+      var box = document.getElementById('complaintsList');
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-state">لا توجد شكاوى مسجلة حالياً (0 شكاوى).</div>';
+        return;
+      }
+      box.innerHTML = list.map(function (c) {
+        var imgHtml = c.staffImage
+          ? '<img src="' + c.staffImage + '" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" />'
+          : '';
+        return '<div class="item-card">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' + imgHtml +
+            '<div><strong>ضد: ' + escapeHTML(c.staffName) + '</strong> <span class="badge badge-warn">' + escapeHTML(c.staffRole) + '</span></div>' +
+          '</div>' +
+          '<div><strong>رقم العميل:</strong> <span dir="ltr">' + escapeHTML(c.phone) + '</span></div>' +
+          '<div style="margin-top:4px;"><strong>الشكوى:</strong> ' + escapeHTML(c.text) + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:6px;">' + escapeHTML(c.date) + '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.clearAllComplaints = function () {
+      safeSet(KEY_COMPLAINTS, []);
+      window.renderComplaints();
+    };
+
+    /* التبديل بين تبويبات لوحة الإدارة */
+    window.switchAdminTab = function (tab) {
+      document.getElementById('adminOrdersPane').style.display     = (tab === 'orders') ? 'block' : 'none';
+      document.getElementById('adminComplaintsPane').style.display = (tab === 'complaints') ? 'block' : 'none';
+      document.getElementById('adminStaffPane').style.display      = (tab === 'staff') ? 'block' : 'none';
+      document.getElementById('adminQRPane').style.display         = (tab === 'qr') ? 'block' : 'none';
+      document.getElementById('adminAvatarPane').style.display     = (tab === 'avatar') ? 'block' : 'none';
+
+      document.getElementById('aTabOrders').className     = 'admin-tab' + (tab === 'orders' ? ' active' : '');
+      document.getElementById('aTabComplaints').className = 'admin-tab' + (tab === 'complaints' ? ' active' : '');
+      document.getElementById('aTabStaff').className      = 'admin-tab' + (tab === 'staff' ? ' active' : '');
+      document.getElementById('aTabQR').className         = 'admin-tab' + (tab === 'qr' ? ' active' : '');
+      document.getElementById('aTabAvatar').className     = 'admin-tab' + (tab === 'avatar' ? ' active' : '');
+
+      if (tab === 'orders') window.renderOrders();
+      if (tab === 'complaints') window.renderComplaints();
+      if (tab === 'staff') window.renderAdminStaff();
+      if (tab === 'qr') window.initQR();
+    };
+
+    /* دخول الصيدلي والاشتراك وكلمة السر */
+    function getPharmPass() { return safeGet(KEY_PHARM_PASS, DEFAULT_PHARM_PASS); }
+    function isSubActive() { return safeGet(KEY_SUB_ACTIVE, true); }
+    function getLockMsg() { return safeGet(KEY_SUB_MSG, DEFAULT_LOCK_MSG); }
+
+    window.openPharmacistLogin = function () {
+      hideMsg('pharmLoginMsg');
+      document.getElementById('pharmPassInput').value = '';
+      window.openModal('pharmLoginModal');
+    };
+
+    window.loginPharmacist = function () {
+      var pass = document.getElementById('pharmPassInput').value.trim();
+      if (pass !== getPharmPass()) {
+        showMsg('pharmLoginMsg', 'كلمة المرور غير صحيحة.', false);
+        return;
+      }
+      window.closeModal('pharmLoginModal');
+
+      if (!isSubActive()) {
+        hideMsg('recMsg');
+        document.getElementById('subLockText').textContent = getLockMsg();
+        window.openModal('subLockModal');
+        return;
+      }
+
+      document.getElementById('orderCount').textContent = safeGet(KEY_ORDERS, []).length;
+      document.getElementById('compCount').textContent = safeGet(KEY_COMPLAINTS, []).length;
+      window.switchAdminTab('orders');
+      window.openModal('pharmDashModal');
+    };
+
+    window.openResetPassModal = function () {
+      window.closeModal('pharmLoginModal');
+      hideMsg('resetMsg');
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPassOldInput').value = '';
+      document.getElementById('verifyPhoneInput').value = '';
+      document.getElementById('newPassPhoneInput').value = '';
+      document.getElementById('newPassPhoneWrap').style.display = 'none';
+      document.getElementById('resetMode').value = 'old';
+      window.toggleResetMode();
+      window.openModal('resetPassModal');
+    };
+
+    window.toggleResetMode = function () {
+      var mode = document.getElementById('resetMode').value;
+      document.getElementById('resetByOld').style.display = (mode === 'old') ? 'block' : 'none';
+      document.getElementById('resetByPhone').style.display = (mode === 'phone') ? 'block' : 'none';
+      hideMsg('resetMsg');
+    };
+
+    window.changePassByOld = function () {
+      var oldP = document.getElementById('oldPassInput').value.trim();
+      var newP = document.getElementById('newPassOldInput').value.trim();
+      if (oldP !== getPharmPass()) {
+        showMsg('resetMsg', 'كلمة المرور القديمة غير صحيحة.', false);
+        return;
+      }
+      if (newP.length < 4) {
+        showMsg('resetMsg', 'اكتب كلمة مرور جديدة من 4 حروف على الأقل.', false);
+        return;
+      }
+      safeSet(KEY_PHARM_PASS, newP);
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPassOldInput').value = '';
+      showMsg('resetMsg', 'تم تغيير كلمة المرور بنجاح!', true);
+    };
+
+    window.verifyApprovedPhone = function () {
+      var phone = document.getElementById('verifyPhoneInput').value.trim();
+      if (!phone) {
+        showMsg('resetMsg', 'اكتب رقم الموبايل أولاً.', false);
+        return;
+      }
+      var approved = safeGet(KEY_APPROVED_PH, '');
+      if (!approved) {
+        safeSet(KEY_PHONE_REQ, phone);
+        showMsg('resetMsg', 'لا يوجد رقم معتمد بعد. تم إرسال طلب اعتماد هذا الرقم للمالك في لوحة إدارة النظام.', true);
+        return;
+      }
+      if (phone !== approved) {
+        showMsg('resetMsg', 'هذا الرقم غير مطابق للرقم المعتمد من المالك.', false);
+        return;
+      }
+      document.getElementById('newPassPhoneWrap').style.display = 'block';
+      showMsg('resetMsg', 'تم التحقق من الرقم المعتمد بنجاح! اكتب كلمة المرور الجديدة.', true);
+    };
+
+    window.changePassByPhone = function () {
+      var newP = document.getElementById('newPassPhoneInput').value.trim();
+      if (newP.length < 4) {
+        showMsg('resetMsg', 'اكتب كلمة مرور جديدة من 4 حروف على الأقل.', false);
+        return;
+      }
+      safeSet(KEY_PHARM_PASS, newP);
+      document.getElementById('newPassPhoneInput').value = '';
+      showMsg('resetMsg', 'تم تحديث كلمة المرور بنجاح!', true);
+    };
+
+    window.submitReceipt = function () {
+      var phone = document.getElementById('recPhone').value.trim();
+      var fileInput = document.getElementById('recImage');
+      if (!phone || !fileInput.files || !fileInput.files[0]) {
+        showMsg('recMsg', 'من فضلك اكتب رقم التحويل وأرفق صورة الإيصال.', false);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var list = safeGet(KEY_RECEIPTS, []);
+        list.unshift({
+          id: Date.now(),
+          phone: phone,
+          image: e.target.result,
+          date: new Date().toLocaleString('ar-EG')
+        });
+        safeSet(KEY_RECEIPTS, list);
+
+        document.getElementById('recPhone').value = '';
+        fileInput.value = '';
+        var prev = document.getElementById('recImagePreview');
+        prev.style.display = 'none';
+        prev.src = '';
+        showMsg('recMsg', 'تم إرسال إيصال التجديد للمالك بنجاح.', true);
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    };
+
+    /* لوحة المالك السرية */
+    window.openOwnerLogin = function () {
+      hideMsg('ownerLoginMsg');
+      document.getElementById('ownerPassInput').value = '';
+      window.openModal('ownerLoginModal');
+    };
+
+    window.loginOwner = function () {
+      var pass = document.getElementById('ownerPassInput').value.trim();
+      if (pass !== OWNER_PASS) {
+        showMsg('ownerLoginMsg', 'كلمة مرور المالك غير صحيحة.', false);
+        return;
+      }
+      window.closeModal('ownerLoginModal');
+      hideMsg('ownerMsg');
+      window.renderOwnerDash();
+      window.openModal('ownerDashModal');
+    };
+
+    window.renderOwnerDash = function () {
+      var active = isSubActive();
+      var badge = document.getElementById('subStatusBadge');
+      badge.className = 'badge ' + (active ? 'badge-ok' : 'badge-off');
+      badge.textContent = active ? 'مفعّل' : 'متوقف';
+
+      var toggleBtn = document.getElementById('toggleSubBtn');
+      toggleBtn.textContent = active ? 'إيقاف اشتراك الصيدلي الآن' : 'تفعيل اشتراك الصيدلي الآن';
+      toggleBtn.className = 'btn ' + (active ? 'btn-danger' : 'btn-primary');
+
+      document.getElementById('subLockMsgInput').value = getLockMsg();
+
+      var approved = safeGet(KEY_APPROVED_PH, '');
+      document.getElementById('approvedPhoneShow').textContent = approved || 'غير محدد';
+
+      var req = safeGet(KEY_PHONE_REQ, '');
+      var reqBox = document.getElementById('phoneReqBox');
+      if (req) {
+        reqBox.innerHTML =
+          '<div class="item-card">' +
+            '<div>طلب اعتماد رقم: <strong dir="ltr">' + escapeHTML(req) + '</strong></div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="window.approveRequestedPhone()">اعتماد الرقم</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="window.rejectRequestedPhone()">رفض</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        reqBox.innerHTML = '';
+      }
+
+      var receipts = safeGet(KEY_RECEIPTS, []);
+      var rBox = document.getElementById('receiptsList');
+      if (receipts.length === 0) {
+        rBox.innerHTML = '<div class="empty-state">لا توجد إيصالات دفع مرفوعة حالياً.</div>';
+      } else {
+        rBox.innerHTML = receipts.map(function (r) {
+          return '<div class="item-card">' +
+            '<div><strong>رقم التحويل:</strong> <span dir="ltr">' + escapeHTML(r.phone) + '</span></div>' +
+            '<div style="font-size:11px;color:var(--muted);">' + escapeHTML(r.date) + '</div>' +
+            (r.image ? '<img class="thumb" src="' + r.image + '" alt="إيصال الدفع" />' : '') +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="window.activateFromReceipt(' + r.id + ')">اعتماد وتفعيل الاشتراك</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="window.deleteReceipt(' + r.id + ')">حذف</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+    };
+
+    window.toggleSubscription = function () {
+      safeSet(KEY_SUB_ACTIVE, !isSubActive());
+      window.renderOwnerDash();
+      showMsg('ownerMsg', isSubActive() ? 'تم تفعيل اشتراك الصيدلي.' : 'تم إيقاف اشتراك الصيدلي.', true);
+    };
+
+    window.saveLockMsg = function () {
+      var text = document.getElementById('subLockMsgInput').value.trim();
+      safeSet(KEY_SUB_MSG, text || DEFAULT_LOCK_MSG);
+      showMsg('ownerMsg', 'تم حفظ رسالة التوقف بنجاح.', true);
+    };
+
+    window.ownerApprovePhoneManual = function () {
+      var p = document.getElementById('ownerSetPhone').value.trim();
+      if (!p) {
+        showMsg('ownerMsg', 'يرجى كتابة رقم الموبايل أولاً.', false);
+        return;
+      }
+      safeSet(KEY_APPROVED_PH, p);
+      safeSet(KEY_PHONE_REQ, '');
+      document.getElementById('ownerSetPhone').value = '';
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم اعتماد رقم الموبايل بنجاح.', true);
+    };
+
+    window.ownerClearPhone = function () {
+      safeSet(KEY_APPROVED_PH, '');
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم إلغاء اعتماد الرقم.', true);
+    };
+
+    window.approveRequestedPhone = function () {
+      var req = safeGet(KEY_PHONE_REQ, '');
+      if (req) safeSet(KEY_APPROVED_PH, req);
+      safeSet(KEY_PHONE_REQ, '');
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم اعتماد الرقم المطلوب بنجاح.', true);
+    };
+
+    window.rejectRequestedPhone = function () {
+      safeSet(KEY_PHONE_REQ, '');
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم رفض طلب اعتماد الرقم.', true);
+    };
+
+    window.activateFromReceipt = function (id) {
+      safeSet(KEY_SUB_ACTIVE, true);
+      var list = safeGet(KEY_RECEIPTS, []).filter(function (r) { return r.id !== id; });
+      safeSet(KEY_RECEIPTS, list);
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم اعتماد الإيصال وتفعيل اشتراك الصيدلي بنجاح.', true);
+    };
+
+    window.deleteReceipt = function (id) {
+      var list = safeGet(KEY_RECEIPTS, []).filter(function (r) { return r.id !== id; });
+      safeSet(KEY_RECEIPTS, list);
+      window.renderOwnerDash();
+      showMsg('ownerMsg', 'تم حذف الإيصال.', true);
+    };
+  </script>
+</body>
+</html>
